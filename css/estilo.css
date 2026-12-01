@@ -1,0 +1,274 @@
+/* Variáveis de cor: mude aqui para trocar o visual do site inteiro.
+   As cores do modo escuro são usadas quando o sistema está em tema escuro. */
+:root {
+  --cor-fundo: #f3f7f1;
+  --cor-texto: #15261a;
+  --cor-texto-secundario: #3f5243;
+  --cor-cartao: #ffffff;
+  --cor-borda: #bccbb9;
+  --cor-destaque: #0b6e7a;
+  --cor-texto-botao: #ffffff;
+  --cor-foco: #d18b00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #0f1a14;
+    --cor-texto: #e6f1e8;
+    --cor-texto-secundario: #b4c6b7;
+    --cor-cartao: #18261d;
+    --cor-borda: #34483a;
+    --cor-destaque: #5fd3e0;
+    --cor-texto-botao: #07171a;
+    --cor-foco: #ffc857;
+  }
+}
+
+/* Regra geral: caixa de tamanho fixa, para padding não estourar a largura. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Garante que o atributo hidden esconda o elemento, mesmo quando outra regra define display. */
+[hidden] {
+  display: none !important;
+}
+
+/* Base do site: fonte, cores e espaçamento da página inteira. */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Cabeçalho com título e frase de apoio. */
+header {
+  padding: 2rem 1rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--cor-destaque);
+}
+
+header p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+/* Área principal, com largura máxima para o conteúdo não ficar esticado em telas grandes. */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+main section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.75rem;
+}
+
+/* Formulário de busca: campos lado a lado no desktop, empilhados no celular. */
+.formulario-busca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  gap: 0.25rem;
+}
+
+label {
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+}
+
+/* Foco visível em todos os elementos interativos (acessibilidade). */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Botões principais: destaque da marca. */
+button {
+  font: inherit;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-botao);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botão secundário: fundo transparente com borda, para ações menos importantes. */
+.botao-secundario {
+  background: transparent;
+  color: var(--cor-destaque);
+  border: 2px solid var(--cor-destaque);
+}
+
+/* Mensagem de status: a bolinha girando aparece quando a classe "carregando" está ligada. */
+#status-busca {
+  min-height: 1.5rem;
+  color: var(--cor-texto-secundario);
+}
+
+#status-busca.carregando::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--cor-borda);
+  border-top-color: var(--cor-destaque);
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Grade de cartões: quantas colunas couberem, com no mínimo 170px cada. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+/* Cartão de personagem: foto, nome, etiqueta de status e botão. */
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+}
+
+.cartao img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cartao h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+}
+
+/* Etiqueta colorida com o status. As cores têm contraste suficiente com o texto branco. */
+.etiqueta-status {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.status-alive {
+  background: #1e7e34;
+}
+
+.status-dead {
+  background: #b02a37;
+}
+
+.status-unknown {
+  background: #5c636a;
+}
+
+.cartao button {
+  margin-top: auto;
+}
+
+/* Paginação: botões nas pontas e o texto da página no meio. */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* Seção de detalhes: foto e informações lado a lado, empilhadas no celular. */
+.detalhes {
+  padding: 1rem;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+}
+
+.detalhes-personagem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.detalhes-personagem img {
+  width: min(260px, 100%);
+  border-radius: 10px;
+}
+
+.detalhes-personagem div {
+  flex: 1 1 220px;
+}
+
+.detalhes-personagem p {
+  margin: 0.35rem 0;
+}
+
+/* Rodapé. */
+footer {
+  padding: 1rem;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--cor-destaque);
+}

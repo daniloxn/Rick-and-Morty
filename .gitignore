@@ -1,0 +1,22 @@
+# Arquivos gerados pelo sistema operacional (Windows e macOS)
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.DS_Store
+
+# Configurações do editor de código
+.vscode/
+.idea/
+
+# Configurações locais do Claude Code e do Git (não devem ir para o repositório)
+.claude/
+.claude-local/
+
+# Arquivos de log e temporários
+*.log
+*.tmp
+*.swp
+
+# Chaves e senhas (nunca publicar)
+.env
+*.key

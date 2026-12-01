@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Diz ao navegador que este é um documento HTML5. -->
+<html lang="pt-BR">
+<head>
+  <!-- Codificação de caracteres: garante que acentos como "ç" e "ã" apareçam certo. -->
+  <meta charset="utf-8">
+  <!-- Faz a página se adaptar à largura da tela (celular, tablet, desktop). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personagens de Rick and Morty</title>
+  <!-- Folha de estilos: cores, layout e responsividade. -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Cabeçalho do site: título e frase de apoio. -->
+  <header>
+    <h1>Personagens de Rick and Morty</h1>
+    <p>Busque, filtre e descubra os personagens da série.</p>
+  </header>
+
+  <main>
+    <!-- Seção de busca: nome e status são filtros opcionais. -->
+    <section aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca">Buscar personagem</h2>
+
+      <!-- Formulário: ao ser enviado, o JavaScript faz a busca sem recarregar a página. -->
+      <form id="formulario-busca" class="formulario-busca">
+        <div class="campo">
+          <label for="campo-nome">Nome</label>
+          <input id="campo-nome" type="search" placeholder="Ex.: Rick">
+        </div>
+        <div class="campo">
+          <label for="select-status">Status</label>
+          <select id="select-status">
+            <option value="">Todos</option>
+            <option value="alive">Vivo</option>
+            <option value="dead">Morto</option>
+            <option value="unknown">Desconhecido</option>
+          </select>
+        </div>
+        <button type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Seção de resultados: mensagem de status, cartões e paginação. -->
+    <section aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados</h2>
+      <!-- role/aria-live fazem leitores de tela anunciarem as mensagens. -->
+      <p id="status-busca" role="status" aria-live="polite"></p>
+      <!-- Grade onde os cartões dos personagens são colocados pelo JavaScript. -->
+      <div id="lista-personagens" class="grade"></div>
+      <!-- Paginação: começa escondida e aparece quando há resultados. -->
+      <nav id="paginacao" class="paginacao" aria-label="Paginação" hidden>
+        <button type="button" id="botao-anterior">Anterior</button>
+        <span id="texto-pagina"></span>
+        <button type="button" id="botao-proxima">Próxima</button>
+      </nav>
+    </section>
+
+    <!-- Seção de detalhes: começa escondida e abre quando um personagem é escolhido. -->
+    <section id="secao-detalhes" class="detalhes" aria-labelledby="titulo-detalhes" hidden>
+      <!-- tabindex="-1" deixa o título receber foco pelo JavaScript (acessibilidade). -->
+      <h2 id="titulo-detalhes" tabindex="-1">Detalhes</h2>
+      <div id="conteudo-detalhes"></div>
+      <button type="button" id="botao-fechar-detalhes" class="botao-secundario">Fechar detalhes</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dados fornecidos pela <a href="https://rickandmortyapi.com/documentation">Rick and Morty API</a>.</p>
+  </footer>
+
+  <!-- Scripts no fim da página, nesta ordem: primeiro os valores fixos, depois a API,
+       a tela e por último o principal, que liga tudo. Sem "type=module" para funcionar
+       também ao abrir o arquivo com duplo clique. -->
+  <script src="js/configuracoes.js"></script>
+  <script src="js/servicoRickAndMorty.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/principal.js"></script>
+</body>
+</html>
